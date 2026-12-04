@@ -237,7 +237,7 @@ body.intro{overflow:hidden;height:100%}
 <div><h1>Phòng thí nghiệm hóa học</h1><p class="sub">Trộn chất, chỉnh điều kiện và quan sát phản ứng. Thử điện phân, viết phương trình điện li, tra cứu phương trình và khám phá bảng tuần hoàn.</p></div>
 <div class="hb"><button class="th" id="th">Đổi nền sáng / tối</button></div>
 </header>
-<p class="dev"><span>Tác giả: <b>Hữu Hiếu</b></span><i>Web trong quá trình phát triển</i></p>
+<p class="dev"><span>Tác giả: <b>Trần Hữu Hiếu (10CH)</b></span><i>Web trong quá trình phát triển</i></p>
 <nav role="tablist" aria-label="Chuyên mục">
 <button role="tab" id="t-lab" data-t="lab" aria-selected="true">Phòng thí nghiệm</button>
 <button role="tab" id="t-dp" data-t="dp" aria-selected="false">Điện phân</button>
@@ -325,7 +325,7 @@ body.intro{overflow:hidden;height:100%}
 <section class="cs" data-ti="Chi tiết nguyên tố"><div class="ptd" id="ptd"></div></section>
 <section class="cs" data-ti="Bảng tuần hoàn" style="margin-top:12px"><div class="chips" id="pmo" style="margin-bottom:10px"></div><div class="ptw"><div class="pt" id="pt"></div></div><p class="inbox">Rê chuột hoặc chạm vào một ô để xem chi tiết. Chọn “Xem theo” để đổi cách tô màu.</p></section>
 </section>
-<footer class="ft">Mô phỏng hóa học · Tác giả: Hữu Hiếu · Phiên bản đang phát triển</footer>
+<footer class="ft">Mô phỏng hóa học · Tác giả: Trần Hữu Hiếu (10CH) · Phiên bản đang phát triển</footer>
 </div>
 
 <script>
@@ -1198,7 +1198,7 @@ hóa học.</h1>
 Cả điện phân, điện li và bảng tuần hoàn.</p>
   <button id="b-open" type="button">Vào phòng lab</button>
   <button id="b-read" type="button">Xem 5 khái niệm →</button>
-  <p class="sel" id="t-foot">Tác giả: Hữu Hiếu</p>
+  <p class="sel" id="t-foot">Tác giả: Trần Hữu Hiếu (10 Chuyên hóa THPT Chuyên Phan Ngọc Hiển)</p>
   <p class="sel" id="t-label">Đang phát triển</p>
 </main>
 <section id="terms" aria-hidden="true"><div class="tbox">
@@ -1304,7 +1304,10 @@ function drawPage() {
   c.fillText('Xem 5 khái niệm →', b.x + b.w + 28 * PW / 1730, b.y + b.h / 2 + .5);
   if (hov.read) { const w = c.measureText('Xem 5 khái niệm →').width; c.fillRect(b.x + b.w + 28 * PW / 1730, b.y + b.h / 2 + b.s * .72, w, 1); }
   c.textBaseline = 'alphabetic'; c.font = `400 ${l.foot.s}px "Be Vietnam Pro"`; c.fillStyle = 'rgba(255,255,255,.34)';
-  c.fillText('Tác giả: Hữu Hiếu', l.foot.x, bl(l.foot.y, l.foot.s));
+  let ft = 'Tác giả: Trần Hữu Hiếu (10 Chuyên hóa THPT Chuyên Phan Ngọc Hiển)';
+  if (l.foot.x + c.measureText(ft).width > l.label.x - c.measureText('Đang phát triển').width - 20) ft = 'Tác giả: Trần Hữu Hiếu (10CH)';   // màn hình hẹp: rút gọn
+  if ($('t-foot').textContent !== ft) $('t-foot').textContent = ft;
+  c.fillText(ft, l.foot.x, bl(l.foot.y, l.foot.s));
   c.textAlign = 'right'; c.fillText('Đang phát triển', l.label.x, bl(l.label.y, l.label.s)); c.textAlign = 'left';
   pageTex.needsUpdate = true;
 }
